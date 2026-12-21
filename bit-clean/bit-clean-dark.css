@@ -717,6 +717,7 @@ footer {
 
 #write pre.md-fences.md-focus .md-diagram-panel {
     margin-top: 1rem;
+    border-color: var(--border-medium);
 }
 
 .md-fences .code-tooltip {
