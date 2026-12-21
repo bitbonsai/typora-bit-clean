@@ -49,6 +49,7 @@
     --rawblock-edit-panel-bd: rgba(205, 214, 244, 0.04);
     --monospace: 'JetBrains Mono', 'JetBrains Mono NL', monospace;
     --select-text-bg-color: rgba(137, 180, 250, 0.2);
+    --mermaid-theme: dark;
 }
 
 html {
@@ -223,7 +224,7 @@ body {
     border: 1px solid rgba(205, 214, 244, 0.06);
     border-top: 1px solid rgba(205, 214, 244, 0.1);
     line-height: 1.6;
-    overflow-x: auto;
+    overflow: visible;
     white-space: pre;
     word-wrap: normal;
 }
@@ -584,8 +585,11 @@ footer {
 }
 
 /* Cursor */
-.CodeMirror-cursor {
-    border-left: 2px solid var(--accent-blue);
+.CodeMirror div.CodeMirror-cursor,
+.cm-s-inner div.CodeMirror-cursor,
+.cm-s-typora-default div.CodeMirror-cursor {
+    border-left: 2px solid var(--accent-blue) !important;
+    z-index: 3;
 }
 
 /* Focus mode */
@@ -694,11 +698,45 @@ footer {
     color: #f5c2e7;
 }
 
-/* Mermaid diagrams */
+/* Mermaid & diagram blocks */
+#write pre.md-fences.md-fences-advanced:not(.md-focus) {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
 .md-diagram-panel {
     border: 1px solid var(--border-light);
     background: var(--bg-secondary);
+    border-radius: 6px;
+    padding: 1rem;
+    white-space: normal;
+    overflow-x: auto;
+    position: relative;
+}
+
+#write pre.md-fences.md-focus .md-diagram-panel {
+    margin-top: 1rem;
+}
+
+.md-fences .code-tooltip {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-medium);
     border-radius: 4px;
+    top: 0.35rem;
+    right: 0.75rem;
+    bottom: auto !important;
+    box-shadow: var(--shadow-subtle);
+    z-index: 10;
+}
+
+.enable-diagrams pre.md-fences[lang="sequence"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="flow"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="mermaid"] .code-tooltip {
+    top: 0.35rem;
+    right: 0.75rem;
+    bottom: auto !important;
 }
 
 /* Frontmatter / YAML block */
@@ -794,11 +832,20 @@ mark {
 
 /* Print styles */
 @media print {
-    #write {
-        max-width: 100%;
+    html,
+    body,
+    .typora-export,
+    .typora-export * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
+    html,
     body {
-        background: white;
+        background: var(--bg-primary) !important;
+    }
+
+    #write {
+        max-width: 100%;
     }
 }
